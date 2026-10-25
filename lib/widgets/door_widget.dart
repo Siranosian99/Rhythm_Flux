@@ -5,7 +5,9 @@ import 'package:flame/particles.dart';
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
 import 'package:rhythm_flux/game/player.dart';
+import 'package:rhythm_flux/learn.dart' hide MyGame;
 import '../game/game_screen.dart';
+import '../utils/audio_manager.dart';
 
 class Square extends RectangleComponent
     {
@@ -42,7 +44,7 @@ class Square extends RectangleComponent
 }
 
 class Paddle extends RectangleComponent
-    with HasGameRef<MyGame>, CollisionCallbacks {
+    with HasGameReference<MyGame>, CollisionCallbacks {
   double speed;
   final bool isLeft;
   final Color color;
@@ -73,11 +75,11 @@ class Paddle extends RectangleComponent
   Future<void> onLoad() async {
     add(RectangleHitbox());
 
-    double centerY = gameRef.size.y / 2;
+    double centerY = game.size.y / 2;
     if (isLeft) {
       position = Vector2(80, centerY);
     } else {
-      position = Vector2(gameRef.size.x - 80, centerY);
+      position = Vector2(game.size.x - 80, centerY);
     }
   }
 
@@ -103,7 +105,7 @@ class Paddle extends RectangleComponent
   void onCollisionStart(Set<Vector2> intersectionPoints, PositionComponent other) {
     if (other is Player) {
 
-      gameRef.gameOver();
+      game.gameOver();
       game.add(
         ParticleSystemComponent(
           position: intersectionPoints.first,
@@ -121,7 +123,7 @@ class Paddle extends RectangleComponent
           ),
         ),
       );
-      FlameAudio.play('death_music.wav', volume: 0.3);
+      AudioManager.deathMusic();
     }
     super.onCollisionStart(intersectionPoints, other);
   }

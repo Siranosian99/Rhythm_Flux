@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:rhythm_flux/screens/main_menu_screen.dart';
 import 'package:rhythm_flux/screens/signup_screen.dart';
-import 'package:rhythm_flux/service/user_service/users.dart';
 import 'package:rhythm_flux/utils/decode_token_details.dart';
 import 'package:rhythm_flux/utils/token_checker.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -55,7 +53,6 @@ class _SplashScreenState extends State<SplashScreen>
 
       var token = _tokenHelper.tokenLocalGetter();
 
-      print("TOKEN (ilk): $token");
 
       if (token == null || token.isEmpty) {
         if (!mounted) return;
@@ -65,14 +62,12 @@ class _SplashScreenState extends State<SplashScreen>
 
       // TOKEN EXPIRED → REFRESH
       if (isTokenExpired(token)) {
-        print("TOKEN EXPIRED → REFRESH");
 
 
         await context.read<UserCubit>().getUser();
 
-        token = await _tokenHelper.tokenLocalGetter();
+        token = _tokenHelper.tokenLocalGetter();
 
-        print("TOKEN (refresh sonrası): $token");
 
         if (token == null || token.isEmpty) {
           if (!mounted) return;
@@ -83,7 +78,6 @@ class _SplashScreenState extends State<SplashScreen>
 
       final isVerified = DecoderUtils.isVerifiedToken();
 
-      print("VERIFIED: $isVerified");
 
       if (!isTokenExpired(token) && isVerified) {
         if (!mounted) return;
@@ -96,7 +90,6 @@ class _SplashScreenState extends State<SplashScreen>
       _go(SignupScreen(isTokenValid: false));
 
     } catch (e) {
-      print("TOKEN CHECK ERROR: $e");
 
       if (!mounted) return;
       _go(SignupScreen(isTokenValid: false));

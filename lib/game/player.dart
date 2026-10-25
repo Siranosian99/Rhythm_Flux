@@ -5,15 +5,13 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:rhythm_flux/game/game_screen.dart';
 
-import '../widgets/door_widget.dart';
-
 class Player extends SpriteComponent
-    with TapCallbacks, HasGameRef<MyGame>, CollisionCallbacks {
+    with TapCallbacks, HasGameReference<MyGame>, CollisionCallbacks {
   Player()
     : super(
-        size: Vector2.copy(Vector2(50, 200)),
+        size: Vector2(200, 200),
         anchor: Anchor.center,
-        position: Vector2(210, 840),
+        position: Vector2(210, 900),
       );
   double speed = 500;
   late Vector2 startPosition;
@@ -22,13 +20,17 @@ class Player extends SpriteComponent
   final pos = Vector2.zero();
   late Vector2 velocity;
   final posMain = Vector2(0, 200);
-  final double speedMove = 100;
+  final double speedMove = 200;
 
   @override
   FutureOr<void> onLoad() async {
     startPosition = Vector2(210, 840);
-    add(RectangleHitbox());
-    sprite = await Sprite.load('spaceman.png');
+    add(
+      RectangleHitbox(
+        size: size * 0.3,
+        position: size * 0.35,
+      ),
+    );    sprite = await Sprite.load('spaceman.png');
     velocity = pos;
   }
 
@@ -38,12 +40,13 @@ class Player extends SpriteComponent
   }
 
   void stop() {
-    velocity=pos;
+    velocity = pos;
   }
 
   void start() {
     velocity = posMain;
   }
+
   void restart() {
     position = startPosition.clone();
     velocity = Vector2.zero();
@@ -56,8 +59,8 @@ class Player extends SpriteComponent
     if ((position.y - size.y / 2 <= 0)) {
       position.y = size.y / 2;
       speed = speedMove;
-    } else if ((position.y + size.y / 2 >= gameRef.size.y)) {
-      position.y = gameRef.size.y - size.y / 2;
+    } else if ((position.y + size.y / 2 >= game.size.y)) {
+      position.y = game.size.y - size.y / 2;
       speed = -speedMove;
     } else {
       position += velocity * dt;

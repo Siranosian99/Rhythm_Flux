@@ -11,7 +11,6 @@ class TokenHelper {
     _isInitialized = true;
   }
   Future<void> tokenLocalSaver(String token) async {
-    print("accessesToken is Saved:$token}");
     await _prefs.setString('token', token);
   }
 
@@ -22,7 +21,6 @@ class TokenHelper {
     return _prefs.remove('token');
   }
   Future<void> refreshTokenLocalSaver(String token) async {
-    print("refreshToken is Saved:$token}");
     await _prefs.setString('refreshToken', token);
   }
 

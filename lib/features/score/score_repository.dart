@@ -1,4 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:rhythm_flux/core/constant/app_texts.dart';
+import 'package:rhythm_flux/widgets/select_bpm_snack_bar.dart';
 
 import '../../core/constant/api_config.dart';
 import '../../utils/token_helper.dart';
@@ -14,14 +17,18 @@ class ScoreRepository {
         data: {"score": score},
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
-        print(response.data);
       }
-    } catch (e) {
-      print("Error Saving Score:${e.toString()}");
+
+    }
+   on DioException catch (e){
+     throw Exception("Something went wrong:${e.response?.data}");
+   }
+    catch (e) {
+      throw Exception("Something went wrong:$e");
     }
   }
 
-  Future<List<int>?> getScores() async {
+  Future<List<int>?> getScores(BuildContext context) async {
     try {
       List<int> allScores = [];
       final token = tokenHelper.tokenLocalGetter();
@@ -35,7 +42,8 @@ class ScoreRepository {
         return allScores;
       }
     } on DioException catch (e) {
-      print(e.response?.data);
+      if(!context.mounted) return null;
+     showBpmSnackBar(Icons.info, context, AppTexts.isError3, e.message ?? "Something went wrong.");
     }
     return null;
   }

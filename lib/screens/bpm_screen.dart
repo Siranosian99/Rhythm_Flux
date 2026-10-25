@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rhythm_flux/core/constant/app_texts.dart';
-import 'package:rhythm_flux/widgets/select_bpm_snackBar.dart';
+import 'package:rhythm_flux/widgets/select_bpm_snack_bar.dart';
 import '../service/bpm_saver/bpm_local_saver.dart';
 import 'main_menu_screen.dart';
 

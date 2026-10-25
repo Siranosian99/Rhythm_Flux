@@ -3,14 +3,13 @@ import 'dart:math';
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/extensions.dart';
-import 'package:flame/text.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rhythm_flux/game/game_screen.dart';
 import '../utils/suprises.dart';
 
 class TimerGift extends TextComponent
-    with CollisionCallbacks, HasGameRef<MyGame> {
+    with CollisionCallbacks, HasGameReference<MyGame> {
   TimerGift() :super(
       position :Vector2(120, 900),
       anchor : Anchor.bottomCenter);
@@ -30,10 +29,10 @@ class TimerGift extends TextComponent
   Future<void> onLoad() async {
     await super.onLoad();
     surprises = [
-      IncreaseScore(gameRef),
-      DoorTransparent(gameRef),
-      IncreaseSpeed(gameRef),
-      DecreaseScore(gameRef),
+      IncreaseScore(game),
+      DoorTransparent(game),
+      IncreaseSpeed(game),
+      DecreaseScore(game),
     ];
 
     timer = Timer(
@@ -50,11 +49,11 @@ class TimerGift extends TextComponent
     timer.start();
      scoreValue = TextComponent(
       anchor: Anchor.center,
-      position: size / 2,
+      position: size *3,
       text: '$timerText $timeLeft',
       textRenderer: TextPaint(
         style: GoogleFonts.orbitron(
-          fontSize: 20,
+          fontSize: 15,
           fontWeight: FontWeight.w900,
           color: const Color(0xFFFFD166),
           shadows: const [

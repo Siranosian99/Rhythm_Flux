@@ -5,7 +5,7 @@ import 'package:rhythm_flux/game/player.dart';
 
 
 class ScoreZone extends PositionComponent
-    with CollisionCallbacks, HasGameRef<MyGame>{
+    with CollisionCallbacks, HasGameReference<MyGame>{
   bool counted = false;
   late Player player;
   final bottom=398;

@@ -44,6 +44,11 @@ class AppTexts {
   static const isBpmFailed2 = "Unable to save your BPM. Please try again.";
   static const verifyEmail1 = "Verify Your Email!";
   static const verifyEmail2 = "Please check your inbox and verify your email address to continue.";
+  static const isAccountCreated1="Account Created Successfully.";
+  static const isAccountCreated2="Please verify your email address to activate your account.";
+  static const isError3="Problem..";
+  static const scoreGet="Score Retrieved Successfully";
+  static const scoreGet1="Your score has been loaded successfully. Keep playing and aim for a new high score!";
 
 
 }

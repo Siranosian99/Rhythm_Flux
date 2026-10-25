@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rhythm_flux/features/user/user_repository.dart';

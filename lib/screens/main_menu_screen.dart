@@ -14,7 +14,7 @@ import '../core/constant/app_texts_style.dart';
 import '../features/user/user_cubit.dart';
 import '../service/bpm_saver/bpm_local_saver.dart';
 import '../utils/audio_manager.dart';
-import '../widgets/select_bpm_snackBar.dart';
+import '../widgets/select_bpm_snack_bar.dart';
 
 class MainMenuScreen extends StatefulWidget {
   const MainMenuScreen({super.key});
@@ -63,8 +63,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     WidgetsBinding.instance.addObserver(this);
     _getScores();
     _initializeBpm();
-
-    AudioManager.playMusic("old_sega");
+    playMusicInit();
     // _controller = AnimationController(vsync: this);
   }
 
@@ -77,6 +76,10 @@ class _MainMenuScreenState extends State<MainMenuScreen>
     super.dispose();
   }
 
+  Future<void> playMusicInit() async {
+    await AudioManager.playMusic("old_sega");
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
@@ -87,18 +90,8 @@ class _MainMenuScreenState extends State<MainMenuScreen>
   }
 
   Future<void> _getScores() async {
-    await context.read<ScoreCubit>().getScores();
+    await context.read<ScoreCubit>().getScores(context);
   }
-
-  // Future<void> _getScores() async {
-  //   await context.read<UserCubit>().getUser();
-  //   if(!mounted) return;
-  //   final scores = await context.read<ScoreCubit>().getScores() ?? [];
-  //   if(!mounted) return;
-  //   setState(() {
-  //     allScores =scores;
-  //   });
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -171,7 +164,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
         TextButton(
           onPressed: () async {
             await context.read<UserCubit>().getUser();
-            if(!context.mounted) return;
+            if (!context.mounted) return;
             await FilePickerHelper.selectFile(context);
           },
 
@@ -182,6 +175,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
         ),
         TextButton(
           onPressed: () async {
+            ScaffoldMessenger.of(context).clearSnackBars();
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (_) => const BpmScreen()),
@@ -200,15 +194,21 @@ class _MainMenuScreenState extends State<MainMenuScreen>
             child: GestureDetector(
               onTap: isReady
                   ? () async {
+                      ScaffoldMessenger.of(context).clearSnackBars();
                       await Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (_) =>  PlayScreen()),
+                        MaterialPageRoute(builder: (_) => PlayScreen()),
                       );
                       await AudioManager.pause();
                     }
-                  : (){
-                showBpmSnackBar(  Icons.music_note_rounded,context,AppTexts.isPressAble,AppTexts.isPressAble2);
-              },
+                  : () {
+                      showBpmSnackBar(
+                        Icons.music_note_rounded,
+                        context,
+                        AppTexts.isPressAble,
+                        AppTexts.isPressAble2,
+                      );
+                    },
               child: Lottie.asset('${AppTexts.assets}/play_button.json'),
             ),
           ),
@@ -219,6 +219,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
           children: [
             TextButton(
               onPressed: () {
+                ScaffoldMessenger.of(context).clearSnackBars();
                 settingsDialog(
                   context,
                   (value) {
@@ -248,6 +249,7 @@ class _MainMenuScreenState extends State<MainMenuScreen>
 
             TextButton(
               onPressed: () async {
+                ScaffoldMessenger.of(context).clearSnackBars();
                 AudioManager.pause();
                 await Navigator.push(
                   context,
@@ -259,8 +261,10 @@ class _MainMenuScreenState extends State<MainMenuScreen>
             ),
             TextButton(
               onPressed: () {
+                ScaffoldMessenger.of(context).clearSnackBars();
                 final scores = context.read<ScoreCubit>().state.scores;
-                allScores=scores;
+                allScores = scores;
+
                 scoreDialog(context, allScores);
               },
               child: Text(AppTexts.scores, style: AppTextStyles.settingStyle),

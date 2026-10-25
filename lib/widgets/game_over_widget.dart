@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:rhythm_flux/game/game_screen.dart';
+import 'package:rhythm_flux/utils/audio_manager.dart';
 import 'package:rhythm_flux/widgets/restart_button_widget.dart';
 
 import '../core/constant/app_texts.dart';
-import '../utils/suprises.dart';
+
 class GameOverOverlay extends StatelessWidget {
   final MyGame game;
+
   const GameOverOverlay({super.key, required this.game});
 
   @override
@@ -26,10 +28,7 @@ class GameOverOverlay extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFF0F1020),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: const Color(0xFF6C63FF),
-                  width: 2,
-                ),
+                border: Border.all(color: const Color(0xFF6C63FF), width: 2),
                 boxShadow: [
                   BoxShadow(
                     color: const Color(0xFF6C63FF).withValues(alpha: 0.4),
@@ -37,7 +36,7 @@ class GameOverOverlay extends StatelessWidget {
                     spreadRadius: 2,
                   ),
                   BoxShadow(
-                    color: const Color(0xFF3A86FF).withOpacity(0.3),
+                    color: const Color(0xFF3A86FF).withValues(alpha: 0.3),
                     blurRadius: 20,
                   ),
                 ],
@@ -52,29 +51,22 @@ class GameOverOverlay extends StatelessWidget {
                       color: Colors.redAccent,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 3,
-                      shadows: [
-                        Shadow(
-                          color: Colors.red,
-                          blurRadius: 10,
-                        ),
-                      ],
+                      shadows: [Shadow(color: Colors.red, blurRadius: 10)],
                     ),
                   ),
 
                   const SizedBox(height: 16),
 
                   // SCORE
-                  Text("${AppTexts.yourScore}: ${game.state.score}",
+                  Text(
+                    "${AppTexts.yourScore}: ${game.state.score}",
                     style: const TextStyle(
                       fontSize: 26,
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 2,
                       shadows: [
-                        Shadow(
-                          color: Color(0xFF6C63FF),
-                          blurRadius: 8,
-                        ),
+                        Shadow(color: Color(0xFF6C63FF), blurRadius: 8),
                       ],
                     ),
                   ),
@@ -86,21 +78,26 @@ class GameOverOverlay extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                EButtons(buttonText:AppTexts.restart,onPressed:(){
-                  game.resetGame();
-
-                },),
+                EButtons(
+                  buttonText: AppTexts.restart,
+                  onPressed: ()async {
+                    game.resetGame();
+                    await AudioManager.stopMusic();
+                    await AudioManager.playMusic("play");
+                  },
+                ),
                 const SizedBox(width: 20),
-                EButtons(buttonText:AppTexts.cancel,onPressed:(){
-                  game.exitToMenu();
-                },),
+                EButtons(
+                  buttonText: AppTexts.cancel,
+                  onPressed: () {
+                    game.exitToMenu();
+                  },
+                ),
               ],
             ),
-
           ],
         ),
       ),
     );
   }
 }
-

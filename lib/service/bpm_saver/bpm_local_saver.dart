@@ -9,12 +9,10 @@ class BpmLocalHelper {
 
   Future<void> saveBpm(double bpm) async {
     await _prefs.setDouble('bpm', bpm);
-    print('Saved BPM: $bpm');
   }
 
   double getBpm() {
     final double bpm = _prefs.getDouble('bpm') ?? 0;
-    print('Get BPM: $bpm');
     return bpm;
   }
 

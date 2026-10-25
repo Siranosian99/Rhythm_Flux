@@ -5,7 +5,7 @@ import 'package:rhythm_flux/utils/token_helper.dart';
 import '../../core/constant/api_config.dart';
 import '../../core/constant/app_texts.dart';
 import '../../service/models/audio_model.dart';
-import '../../widgets/select_bpm_snackBar.dart';
+import '../../widgets/select_bpm_snack_bar.dart';
 
 class Analyzer {
   final TokenHelper _tokenHelper = TokenHelper();
@@ -36,7 +36,7 @@ class Analyzer {
         data: formData,
         options: Options(headers: {"Content-Type": "multipart/form-data"}),
         onSendProgress: (sent, total) {
-          print("${(sent / total * 100).toStringAsFixed(0)}%");
+          debugPrint("${(sent / total * 100).toStringAsFixed(0)}%");
         },
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -49,7 +49,6 @@ class Analyzer {
         final audioData = AudioData(bpm: bpm, beats: beats, name: name);
         if (!context.mounted) return null;
         await saveRhythms(bpm, beats, name, context);
-        print(response.data); // { bpm: ..., beats: [...] }
         if (context.mounted) {
           showBpmSnackBar(
             Icons.music_note_rounded,
@@ -69,7 +68,7 @@ class Analyzer {
           e.toString(),
         );
       }
-      print("Error in alanyze:${e.toString()}");
+      debugPrint("Error in analyze:${e.toString()}");
     }
     return null;
   }
@@ -104,7 +103,7 @@ class Analyzer {
         AppTexts.isError1,
         e.toString(),
       );
-      print("Error in Save System:${e.toString()}");
+      debugPrint("Error in Save System:${e.toString()}");
     }
   }
 
@@ -127,12 +126,11 @@ class Analyzer {
 
           return AudioData(bpm: bpm, beats: beats, name: name);
         }).toList();
-        print("User Rhythms:${response.data}");
         return audioData;
       }
+      return null;
     } catch (e) {
-      print("Error fetch Rhythms:${e.toString()}");
-    }
-    return null;
+      throw Exception("Error fetching rhythms: $e");
+}
   }
 }

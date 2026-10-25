@@ -50,7 +50,7 @@ class _SplashScreenState extends State<SplashScreen>
         );
       }
     } catch (e) {
-      print("token error:$e");
+     throw Exception("Token Error:$e");
     } finally {
       isChecking = false;
     }

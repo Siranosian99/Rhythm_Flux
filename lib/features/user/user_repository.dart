@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:rhythm_flux/utils/token_helper.dart';
 
 import '../../core/constant/api_config.dart';
@@ -19,15 +20,16 @@ class UserRepository {
       );
       if (response.statusCode == 200) {
         // DecoderUtils.decoder(response.data['user']['accessToken']);
-        final VerifiedValue = DecoderUtils.decoder(
+        final verifiedValue = DecoderUtils.decoder(
           response.data['user']['accessToken'],
         );
 
-        await DecoderUtils.isVerifySaver(VerifiedValue);
-        final isVerified = await DecoderUtils.isVerifiedToken();
+        await DecoderUtils.isVerifySaver(verifiedValue);
+        // final isVerified = DecoderUtils.isVerifiedToken();
       }
     } on DioException catch (e) {
-      print(e.response?.data);
+      debugPrint('GetUser error: ${e.response?.data ?? e.message}');
+      rethrow;
     }
   }
 }

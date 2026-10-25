@@ -1,4 +1,3 @@
-import 'package:flame/components.dart';
 
 import '../game/game_screen.dart';
 import '../game/player.dart';
@@ -19,7 +18,6 @@ class IncreaseScore extends Surprise<int> {
   @override
   void surprise([int? score]) {
     game.state.score += 5;
-    print("Score Increased by 5");
   }
 
   @override
@@ -32,7 +30,6 @@ class DecreaseScore extends Surprise<int> {
   @override
   void surprise([int? score]) {
     game.state.score -= 5;
-    print("Score Decreased by 5");
   }
 
   @override
@@ -45,13 +42,11 @@ class DoorTransparent extends Surprise<bool> {
   @override
   void surprise([bool? value]) {
     Paddle.isTransparent = true;
-    print("Transparent ON");
   }
 
   @override
   void stop() {
     Paddle.isTransparent = false;
-    print("Transparent OFF");
   }
 }
 
@@ -61,12 +56,10 @@ class IncreaseSpeed extends Surprise<bool> {
   @override
   void surprise([bool? value]) {
     Player.isFast = true;
-    print("Speed ON");
   }
 
   @override
   void stop() {
     Player.isFast = false;
-    print("Speed OFF");
   }
 }

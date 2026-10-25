@@ -9,7 +9,6 @@ extension RandomSurprise on List<Surprise> {
     if (isEmpty) return;
 
     final selected = this[_random.nextInt(length)];
-    print("RunTime:-------${selected.runtimeType}");
     selected.surprise();
   }
 }

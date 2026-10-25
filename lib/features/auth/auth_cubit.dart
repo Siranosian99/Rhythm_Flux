@@ -1,4 +1,5 @@
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 
@@ -15,6 +16,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> createAccount({
     required String email,
     required String password,
+    required BuildContext context,
   }) async {
     emit(
       state.copyWith(
@@ -28,6 +30,7 @@ class AuthCubit extends Cubit<AuthState> {
       await repository.createAccount(
         email: email,
         password: password,
+        context: context
       );
 
       emit(

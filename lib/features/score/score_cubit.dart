@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rhythm_flux/features/score/score_repository.dart';
 import 'package:rhythm_flux/features/score/score_states.dart';
@@ -20,7 +21,6 @@ class ScoreCubit extends Cubit<ScoreState> {
 
     try {
       await repository.saveScore(score);
-
       emit(
         state.copyWith(
           saveStatus: ScoreStatus.success,
@@ -37,7 +37,7 @@ class ScoreCubit extends Cubit<ScoreState> {
     }
   }
 
-  Future<void> getScores() async {
+  Future<void> getScores(BuildContext context) async {
     emit(
       state.copyWith(
         fetchStatus: ScoreStatus.loading,
@@ -46,7 +46,7 @@ class ScoreCubit extends Cubit<ScoreState> {
     );
 
     try {
-      final scores = await repository.getScores();
+      final scores = await repository.getScores(context);
 
       if (scores == null) {
         emit(

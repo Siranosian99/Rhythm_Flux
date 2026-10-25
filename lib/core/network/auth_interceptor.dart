@@ -75,10 +75,8 @@ class AuthInterceptor extends Interceptor {
 
       if (token == null || token.isEmpty) {
         await tokenRemover();
-        print("------------- pre 1 latest removers");
         return handler.next(err);
       }
-      print("is Token Expired:${isTokenExpired(token)}");
       final isExpired = isTokenExpired(token);
       final newToken = tokenHelper.tokenLocalGetter();
       if (!isExpired) {

@@ -3,16 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:rhythm_flux/features/auth/auth_cubit.dart';
 import 'package:rhythm_flux/features/user/user_cubit.dart';
-import 'package:rhythm_flux/game/game_screen.dart';
 import 'package:rhythm_flux/screens/main_menu_screen.dart';
-import 'package:rhythm_flux/service/user_service/users.dart';
 import 'package:rhythm_flux/utils/decode_token_details.dart';
 import 'package:rhythm_flux/utils/mail_pass_controller.dart';
-import 'package:rhythm_flux/utils/token_helper.dart';
-
 import '../core/constant/app_texts.dart';
 import '../core/constant/app_texts_style.dart';
-import '../widgets/select_bpm_snackBar.dart';
+import '../widgets/select_bpm_snack_bar.dart';
 
 class SignupScreen extends StatefulWidget {
   final bool isTokenValid;
@@ -29,7 +25,6 @@ class _SignupScreenState extends State<SignupScreen> {
   final _formKey = GlobalKey<FormState>();
   bool obscurePassword = true;
   bool signUp = false;
-  late TokenHelper _tokenHelper;
   bool isVerified = false;
   bool isChecking = false;
 
@@ -42,10 +37,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   void initState() {
-    // init();
     DecoderUtils.init();
-    // _userService = UserService();
-    _tokenHelper = TokenHelper();
 
     getBoolValue();
     super.initState();
@@ -294,6 +286,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                   ? await context
                                         .read<AuthCubit>()
                                         .createAccount(
+                                          context: context,
                                           email: _emailController.text,
                                           password: _passController.text,
                                         )

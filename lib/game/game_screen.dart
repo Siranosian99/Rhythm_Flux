@@ -8,16 +8,14 @@ import 'package:rhythm_flux/game/player.dart';
 import 'package:rhythm_flux/game/score_board.dart';
 import 'package:rhythm_flux/game/score_zone.dart';
 import 'package:rhythm_flux/game/timer.dart';
-import 'package:rhythm_flux/service/user_service/users.dart';
 import 'package:rhythm_flux/states/score_state.dart';
 import 'package:rhythm_flux/utils/audio_manager.dart';
 import 'package:rhythm_flux/widgets/pause_button.dart';
-import '../features/user/user_cubit.dart';
 import '../service/bpm_saver/bpm_local_saver.dart';
 import '../widgets/door_widget.dart';
 
 class MyGame extends FlameGame
-    with HasCollisionDetection, HasGameRef<MyGame>, TapCallbacks {
+    with HasCollisionDetection, HasGameReference<MyGame>, TapCallbacks {
   bool isGameOver = false;
   final ScoreCubit scoreCubit;
   late GameState state;
@@ -66,7 +64,7 @@ class MyGame extends FlameGame
       ),
     );
     state = GameState();
-    // debugMode =true;
+    debugMode =false;
     timerGift = TimerGift();
     await bpmHelper.init();
     final bpm = bpmHelper.getBpm();
@@ -109,10 +107,10 @@ class MyGame extends FlameGame
 
           if (isPaused) {
             resumeGame();
-           await AudioManager.playMusic(playTxt);
+           // await AudioManager.playMusic(playTxt);
           } else {
             pauseGame();
-            AudioManager.pause();
+            // AudioManager.pause();
           }
         },
       ),

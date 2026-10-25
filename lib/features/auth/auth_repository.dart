@@ -1,33 +1,52 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:rhythm_flux/core/constant/app_texts.dart';
 import 'package:rhythm_flux/utils/token_helper.dart';
+import 'package:rhythm_flux/widgets/select_bpm_snack_bar.dart';
 
 import '../../core/constant/api_config.dart';
 import '../../utils/decode_token_details.dart';
 
 class AuthRepository {
-   final Dio dio;
-   final TokenHelper tokenHelper;
-  AuthRepository({required this.dio,required this.tokenHelper});
+  final Dio dio;
+  final TokenHelper tokenHelper;
+
+  AuthRepository({required this.dio, required this.tokenHelper});
 
   Future<void> createAccount({
     required String email,
     required String password,
+    required BuildContext context,
   }) async {
     try {
       final response = await dio.post(
         ApiConfig.createAccount,
         data: {"email": email, "password": password},
       );
-
+      if (!context.mounted) return;
       if (response.statusCode == 201) {
-        print("User Created :${response.data}");
-        print(response.data);
+        showBpmSnackBar(
+          Icons.person_outline_sharp,
+          context,
+          AppTexts.isAccountCreated1,
+          AppTexts.isAccountCreated2,
+        );
       }
     } on DioException catch (e) {
       if (e.response != null) {
-        print("Backend error: ${e.response!.data}");
+        showBpmSnackBar(
+          Icons.error,
+          context,
+          AppTexts.isError3,
+          e.response!.data,
+        );
       } else {
-        print("Connection error:  ${e.message}");
+        showBpmSnackBar(
+          Icons.error,
+          context,
+          AppTexts.isError3,
+          e.message ?? 'Something went wrong.',
+        );
       }
     }
   }
@@ -52,10 +71,11 @@ class AuthRepository {
         return true;
       }
     } on DioException catch (e) {
-      throw Exception("error in login:$e");
+      throw Exception("Error in login:$e");
     }
     return null;
   }
+
   Future<bool> refreshAccessToken() async {
     try {
       final refreshToken = tokenHelper.refreshTokenLocalGetter();
@@ -83,11 +103,9 @@ class AuthRepository {
 
       return true;
     } on DioException catch (e) {
-      print("REFRESH ERROR: ${e.response?.data}");
-      return false;
+      throw Exception('Something went wrong:${e.response?.data}');
     } catch (e) {
-      print("UNKNOWN ERROR: $e");
-      return false;
+      throw Exception('Something went wrong:$e');
     }
   }
 }

@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:rhythm_flux/game/game_screen.dart';
 
 class ScoreBoard extends PositionComponent
-    with HasGameRef<MyGame> {
+    with HasGameReference<MyGame> {
   late TextComponent scoreLabel;
   late TextComponent scoreValue;
 

@@ -18,7 +18,7 @@ class ScoreCubit extends Cubit<ScoreState> {
         clearSaveError: true,
       ),
     );
-
+    print("---------scoreSaved");
     try {
       await repository.saveScore(score);
       emit(

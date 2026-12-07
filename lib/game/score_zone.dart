@@ -28,7 +28,7 @@ class ScoreZone extends PositionComponent
     if (other is Player) {
       final playerTop = other.y - other.height / 2;
       final playerBottom = other.y + other.height / 2;
-      if (playerBottom < bottom || playerTop > top) {
+      if (playerBottom <= bottom || playerTop >= top) {
         game.state.addScore();
       }
     }
